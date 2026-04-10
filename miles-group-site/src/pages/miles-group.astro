@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="MILES Group" description="The MILES Group is a youth prevention and education organization dedicated to substance use awareness, mental health education, and peer leadership development.">
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="label">Who We Are</span>
+      <h1>The MILES Group</h1>
+      <p>A youth prevention and education organization dedicated to substance use awareness, mental health education, and peer leadership development.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col prose">
+      <div>
+        <h2>Our Work</h2>
+        <p>Through school partnerships and community programming, we equip young people with the knowledge, coping skills, and support systems they need to make healthy decisions and lead connected lives.</p>
+        <p>We create environments where difficult topics are welcomed, not avoided — where youth feel safe asking questions, sharing struggles, and building coping skills that strengthen their future.</p>
+
+        <h3 style="margin-top:2rem;">School-Based Education</h3>
+        <ul>
+          <li>45-minute prevention presentations</li>
+          <li>Mental health awareness</li>
+          <li>Substance use education</li>
+          <li>Leadership development</li>
+        </ul>
+
+        <h3 style="margin-top:1.75rem;">Community Programs</h3>
+        <ul>
+          <li>Weekly youth groups</li>
+          <li>Library &amp; YMCA programs</li>
+          <li>Art &amp; discussion circles</li>
+          <li>Peer connection activities</li>
+        </ul>
+
+        <div style="margin-top:2rem;">
+          <a href="/programs" class="btn btn-primary">View All Programs</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="story-quote">
+          <blockquote>
+            "Prevention starts with conversation. Let's bring this work to your school or community."
+          </blockquote>
+        </div>
+        <div style="margin-top:2rem;padding:2rem;background:var(--gray-100);border-radius:var(--radius);">
+          <h3 style="color:var(--navy);margin-bottom:.75rem;">Request Programming</h3>
+          <p style="font-size:.95rem;color:var(--gray-700);margin-bottom:1.25rem;">Ready to bring prevention education to your school or community? We'd love to connect.</p>
+          <a href="mailto:info@themilesgroupneo.org" class="btn btn-primary">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATE -->
+  <section class="section" id="donate" style="background:var(--cream);">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Support Our Mission</span>
+        <h2>Make a donation</h2>
+        <p class="section-sub">Every contribution helps us reach more young people with prevention education.</p>
+      </div>
+      <div style="max-width:520px;margin:0 auto;background:var(--white);border-radius:var(--radius);padding:2.5rem;box-shadow:var(--shadow);border:1px solid var(--gray-200);">
+        <p style="font-size:.9rem;color:var(--gray-500);margin-bottom:1.25rem;">Select an amount</p>
+        <div class="donate-options">
+          <button class="amount-btn">$5</button>
+          <button class="amount-btn">$10</button>
+          <button class="amount-btn active">$20</button>
+          <button class="amount-btn">Custom</button>
+        </div>
+        <div style="margin:1.5rem 0;">
+          <label style="font-size:.85rem;color:var(--gray-500);display:block;margin-bottom:.5rem;">Frequency</label>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+            {['One-Time','Monthly','Quarterly','Annual'].map(f => (
+              <label style="display:flex;align-items:center;gap:.4rem;font-size:.9rem;cursor:pointer;">
+                <input type="radio" name="freq" value={f.toLowerCase()} checked={f === 'One-Time'} />
+                {f}
+              </label>
+            ))}
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--gray-500);margin-bottom:1.5rem;cursor:pointer;">
+          <input type="checkbox" /> Cover the 3% processing fee
+        </label>
+        <a href="https://www.themilesgroupneo.org/miles-group" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;text-align:center;display:block;">Donate Now</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<script>
+  document.querySelectorAll('.amount-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>

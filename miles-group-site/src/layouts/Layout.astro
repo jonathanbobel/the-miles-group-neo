@@ -1,0 +1,87 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "Prevention education and youth empowerment for schools, families, and communities across Northeast Ohio." } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} | the MILES group</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/global.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-inner">
+      <a href="/" class="logo">the <strong>MILES</strong> group</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" class={currentPath === '/' ? 'active' : ''}>Home</a></li>
+        <li><a href="/miles-group" class={currentPath.startsWith('/miles-group') ? 'active' : ''}>MILES Group</a></li>
+        <li><a href="/about" class={currentPath.startsWith('/about') ? 'active' : ''}>About</a></li>
+        <li><a href="/programs" class={currentPath.startsWith('/programs') ? 'active' : ''}>Our Programs</a></li>
+        <li><a href="/impact" class={currentPath.startsWith('/impact') ? 'active' : ''}>Impact &amp; Partners</a></li>
+        <li><a href="/resources" class={currentPath.startsWith('/resources') ? 'active' : ''}>Resources</a></li>
+        <li><a href="/stories" class={currentPath.startsWith('/stories') ? 'active' : ''}>Stories</a></li>
+        <li><a href="/news" class={currentPath.startsWith('/news') ? 'active' : ''}>News &amp; Media</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="logo">the <strong>MILES</strong> group</p>
+        <p class="footer-tagline">"Knowledge is Power. Connection is Everything."</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61550489108864" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="/miles-group">MILES Group</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/programs">Our Programs</a></li>
+          <li><a href="/impact">Impact &amp; Partners</a></li>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/stories">Stories</a></li>
+          <li><a href="/news">News &amp; Media</a></li>
+        </ul>
+      </div>
+      <div class="footer-mission">
+        <h4>Our Mission</h4>
+        <p>Prevention education and youth empowerment for schools, families, and communities across Northeast Ohio.</p>
+        <p style="margin-top:1.5rem;font-size:.8rem;color:rgba(255,255,255,.3);">&copy; 2026 the MILES group. All rights reserved.</p>
+      </div>
+    </div>
+    <div class="container footer-copy">
+      <p>Built with care for the community.</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle?.addEventListener('click', () => links?.classList.toggle('open'));
+  </script>
+
+</body>
+</html>
